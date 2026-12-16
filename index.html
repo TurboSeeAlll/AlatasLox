@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Видео</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body>
+
+    <video id="video" src="video.mp4" autoplay loop playsinline></video>
+
+    <script>
+        const video = document.getElementById('video');
+        // Пытаемся запустить со звуком сразу
+        video.play().catch(() => {
+            // Если браузер заблокировал звук без клика, запускаем без звука и включаем при любом касании экрана
+            video.muted = true;
+            video.play();
+            document.addEventListener('click', () => {
+                video.muted = false;
+            }, { once: true });
+        });
+    </script>
+
+</body>
+</html>
