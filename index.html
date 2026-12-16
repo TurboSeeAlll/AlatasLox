@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Видео</title>
+    <title>Подарок для вас</title>
     <style>
         body, html {
             margin: 0;
@@ -15,28 +15,51 @@
             display: flex;
             justify-content: center;
             align-items: center;
+            font-family: sans-serif;
         }
         video {
             width: 100%;
             height: 100%;
             object-fit: contain;
+            display: none;
+        }
+        #overlay {
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+        button {
+            background-color: #2ea44f;
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
         }
     </style>
 </head>
 <body>
 
-    <video id="video" src="9b832974f14d24149737a2d8adbb5f30.mp4" autoplay loop playsinline></video>
+    <div id="overlay">
+        <p style="margin-bottom: 20px; font-size: 18px;">Вам доступен подарок!</p>
+        <button id="startBtn">Получить подарок</button>
+    </div>
+
+    <video id="video" src="9b832974f14d24149737a2d8adbb5f30.mp4" loop playsinline></video>
 
     <script>
+        const btn = document.getElementById('startBtn');
+        const overlay = document.getElementById('overlay');
         const video = document.getElementById('video');
-        // Пытаемся запустить со звуком сразу
-        video.play().catch(() => {
-            // Если браузер заблокировал звук без клика, запускаем без звука и включаем при любом касании экрана
-            video.muted = true;
+
+        btn.addEventListener('click', () => {
+            overlay.style.display = 'none';
+            video.style.display = 'block';
+            video.muted = false;
+            video.volume = 1.0;
             video.play();
-            document.addEventListener('click', () => {
-                video.muted = false;
-            }, { once: true });
         });
     </script>
 
